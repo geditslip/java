@@ -1,0 +1,99 @@
+1. Write a java program to display name and priority of a Thread. 
+[15 M] 
+
+file name:slip15q1.java
+class slip15q1 extends Thread {
+
+    slip15q1(String name) {
+        super(name); // set thread name through constructor
+    }
+
+    public void run() {
+        // Display thread name and priority
+        System.out.println("Thread Name: " + getName());
+        System.out.println("Thread Priority: " + getPriority());
+        
+    }
+}
+
+public class slip15q1 {
+    public static void main(String[] args) {
+
+        // Create threads with custom names
+        slip15q1 t1 = new slip15q1("Thread-A");
+        slip15q1 t2 = new slip15q1("Thread-B");
+
+        // Set priorities (optional)
+        t1.setPriority(Thread.MIN_PRIORITY); // 1
+        t2.setPriority(Thread.MAX_PRIORITY); // 10
+
+        // Start threads
+        t1.start();
+        t2.start();
+    }
+}
+----------------------------------------------------
+2. Write a SERVLET program which counts how many times a user has visited a web page. If user is 
+visiting the page for the first time, display a welcome message. If the user is revisiting the page,
+ display the number of times visited. (Use Cookie) 
+
+file name : slip15q2.java 
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class slip15q2 extends HttpServlet {
+
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        response.setContentType("text/html");
+        PrintWriter out = response.getWriter();
+
+        // Get cookies from request
+        Cookie[] cookies = request.getCookies();
+        int visitCount = 0;
+        boolean found = false;
+
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+                if (cookie.getName().equals("visitCount")) {
+                    visitCount = Integer.parseInt(cookie.getValue());
+                    visitCount++;
+                    cookie.setValue(String.valueOf(visitCount));
+                    cookie.setMaxAge(60 * 60 * 24); // 1 day
+                    response.addCookie(cookie);
+                    found = true;
+                    break;
+                }
+            }
+        }
+
+        if (!found) {
+            // First time visitor
+            visitCount = 1;
+            Cookie visitCookie = new Cookie("visitCount", "1");
+            visitCookie.setMaxAge(60 * 60 * 24); // 1 day
+            response.addCookie(visitCookie);
+            out.println("<h2>Welcome! This is your first visit.</h2>");
+        } else {
+            // Returning visitor
+            out.println("<h2>Welcome back! You have visited " + visitCount + " times.</h2>");
+        }
+    }
+}
+
+xml file :
+<web-app>  
+<servlet>
+        <servlet-name>slip15q2</servlet-name>
+        <servlet-class>slip15q2</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>slip15q2 </servlet-name>
+        <url-pattern>/slip15q2</url-pattern>
+    </servlet-mapping>
+
+<servlet>
+</web-app>  

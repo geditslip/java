@@ -1,0 +1,124 @@
+Q1)hashtbel  to maintain the mobile number and student name and dosplay enumeration interface
+
+filename:
+
+import java.util.*;
+
+public class slip5q1 {
+    public static void main(String[] args) {
+        Hashtable<String, String> ht = new Hashtable<>();
+        ht.put("9876543210", "Rahul");
+        ht.put("9123456780", "Sneha");
+        ht.put("9988776655", "Amit");
+        ht.put("9090909090", "Priya");
+        System.out.println("Student Details:");
+        Enumeration<String> keys = ht.keys();
+        while (keys.hasMoreElements()) {
+            String mobile = keys.nextElement();
+            String name = ht.get(mobile);
+            System.out.println("Mobile: " + mobile + "  Name: " + name);
+        }
+    }
+}
+
+
+----------------------------------------------------------------------------------------------
+Q2)Jsp multiple question and from database 
+
+filename:slip5q2.jsp
+
+<%@ page language="java" import="java.sql.*" %>
+
+<%
+    int score = 0;
+
+    try {
+        Class.forName("org.postgresql.Driver");
+        Connection con = DriverManager.getConnection(
+            "jdbc:postgresql://localhost:5432/exam",
+            "postgres",
+            "don@rg"
+        );
+
+        Statement st = con.createStatement();
+        ResultSet rs = st.executeQuery("SELECT * FROM question LIMIT 5"); // more questions
+
+%>
+
+<form method="post">
+
+<%
+        int i = 1;
+        while (rs.next()) {
+%>
+
+    <p><b>Q<%= i %>: <%= rs.getString("question") %></b></p>
+
+    <input type="radio" name="q<%= i %>" value="1"> <%= rs.getString("opt1") %><br>
+    <input type="radio" name="q<%= i %>" value="2"> <%= rs.getString("opt2") %><br>
+    <input type="radio" name="q<%= i %>" value="3"> <%= rs.getString("opt3") %><br>
+    <input type="radio" name="q<%= i %>" value="4"> <%= rs.getString("opt4") %><br><br>
+
+    <input type="hidden" name="ans<%= i %>" value="<%= rs.getInt("answer") %>">
+
+<%
+            i++;
+        }
+%>
+
+    <input type="submit" value="Submit">
+
+</form>
+
+<%
+        // Checking answers after submit
+        if(request.getMethod().equalsIgnoreCase("POST")) {
+            for(int j=1; j<i; j++) {
+                String userAns = request.getParameter("q"+j);
+                String correctAns = request.getParameter("ans"+j);
+
+                if(userAns != null && userAns.equals(correctAns)) {
+                    score++;
+                }
+            }
+
+%>
+    <h2>Your Score: <%= score %> / <%= (i-1) %></h2>
+<%
+        }
+
+        rs.close();
+        st.close();
+        con.close();
+
+    } catch(Exception e) {
+        out.println("Error: " + e);
+    }
+%>
+
+
+
+sql:
+CREATE DATABASE exam;
+\c exam;
+CREATE TABLE question (
+    id SERIAL PRIMARY KEY,
+    question TEXT,
+    opt1 TEXT,
+    opt2 TEXT,
+    opt3 TEXT,
+    opt4 TEXT,
+    answer INT
+);
+
+INSERT INTO question (question, opt1, opt2, opt3, opt4, answer) VALUES
+('What is Java?', 'Programming Language', 'Database', 'Operating System', 'Browser', 1),
+('Which company developed Java?', 'Microsoft', 'Sun Microsystems', 'Google', 'Apple', 2),
+('Which keyword is used to inherit a class in Java?', 'this', 'super', 'extends', 'implements', 3),
+('Which method is entry point in Java?', 'start()', 'run()', 'main()', 'init()', 3),
+('Which package is used for JDBC?', 'java.io', 'java.sql', 'java.util', 'java.lang', 2);
+
+
+SELECT * FROM question;
+
+

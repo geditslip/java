@@ -1,0 +1,151 @@
+Q1) display  A to Z using rtye multethreading 
+
+filename:slip1q1.java
+class slip1q1 extends Thread{
+    public void run(){
+ 
+        for(char i='A';i<='Z';i++){
+            System.out.println(i);
+            try{
+                Thread.sleep(1000);
+            }
+            catch(Exception e){
+                System.out.println(e);
+            }
+
+        }
+    }
+    public static void main(String args[]){
+        slip1q1 t1=new slip1q1();
+        t1.start();
+    }
+}
+
+Q2)traffic ligt 
+
+class slip6q2 extends Thread{
+    String col;
+    int time;
+    
+    slip6q2(String col,int time){
+        this.col=col;
+        this.time=time;
+    }
+    public void run(){
+        
+        try{
+            System.out.println(col+"Single");
+            System.out.println(time+"Time");
+            Thread.sleep(time*1000);
+            System.out.println(col+"Off");
+        } catch(InterruptedException e){
+            System.out.println(e);
+        }
+    }
+
+    public static void main(String[] args){
+        while(true){
+            try{
+            slip6q2 t1=new slip6q2("Red",5);
+            slip6q2 t2=new slip6q2("Yellow",5);
+            slip6q2 t3=new slip6q2("Green",5);
+            t1.start();
+            t1.join();
+            t2.start();
+            t2.join();
+            t3.start(); 
+            t3.join();
+        }catch(InterruptedException e){
+            System.out.println(e);
+           
+        }
+    }
+}
+}
+ ----------------------------------------------------------                    
+
+Q13. Write a java program to define a thread for printing text on output screen for 'n' number of times. Create 3 threads and run them. Pass the text 'n' parameters to the thread constructor. 
+Example: 
+i. First thread prints "COVID19" 10 times. 
+ii. Second thread prints "LOCKDOWN2020" 20 times
+iii.  Third thread prints "VACCINATED2021” 30 times 
+
+file name:slip8q1.java
+ 
+class slip8q1 extends Thread {
+    private String name;
+    private int n;
+    slip8q1(String name, int n) {
+        this.name = name;
+        this.n = n;
+    }
+    public void run() {
+        for (int i = 0; i < n; i++) {
+            System.out.println(name );
+        }
+    }
+    public static void main(String args[]) {
+        slip8q1 t1 = new slip8q1("COVID19", 10);
+        slip8q1 t2 = new slip8q1("LOCKDOWN2020", 20);
+        slip8q1 t3 = new slip8q1("VACCINATION2021", 30);
+        t1.start();
+        t2.start();
+        t3.start();
+    }
+}
+
+------------------------------------------------------------
+2. Write a Java program to show lifecycle (creation, sleep, and dead) of a thread. 
+Program should print randomly the name of thread and value of sleep time. The name
+ of the thread should be hard coded through constructor. The sleep time of a thread
+  will be a random integer in the range 0 to 4999. 
+
+import java.util.Random;
+
+class MyThread extends Thread {
+    private String tname;
+
+    // Constructor to set thread name
+    MyThread(String name) {
+        tname = name;
+    }
+
+    public void run() {
+        try {
+            Random r = new Random();
+            int sleepTime = r.nextInt(5000); // 0 to 4999
+
+            // Running state
+            System.out.println("Thread " + tname + " is running");
+
+            // Sleep state
+            System.out.println("Thread " + tname + " sleeping for " + sleepTime + " ms");
+            Thread.sleep(sleepTime);
+
+            // After sleep
+            System.out.println("Thread " + tname + " woke up");
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+
+        // Dead state
+        System.out.println("Thread " + tname + " finished (Dead)");
+    }
+}
+
+public class slip13q2 {
+    public static void main(String args[]) {
+
+        // Creation of threads
+        MyThread t1 = new MyThread("Thread-1");
+        MyThread t2 = new MyThread("Thread-2");
+        MyThread t3 = new MyThread("Thread-3");
+
+        // Start threads (Runnable state)
+        t1.start();
+        t2.start();
+        t3.start();
+    }
+}
+-----------------------------------------------

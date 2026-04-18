@@ -1,0 +1,144 @@
+1. Write a JSP program to accept Name and Age of Voter and check whether he is 
+eligible for voting or not. 
+
+file name:slip25q1.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voter Eligibility</title>
+</head>
+<body>
+    <h2>Voter Eligibility Check</h2>
+    <form action="slip25q1.jsp" method="post">
+        Name: <input type="text" name="name" required><br><br>
+        Age: <input type="number" name="age" required><br><br>
+        <input type="submit" value="Check Eligibility">
+    </form>
+</body>
+</html>
+
+filen name:slip25q1.jsp
+
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%
+    String name = request.getParameter("name");
+    int age = Integer.parseInt(request.getParameter("age"));
+
+    if (age >= 18) {
+%>
+        <h2>Welcome <%= name %>! You are eligible to vote.</h2>
+<%
+    } else {
+%>
+        <h2>Sorry <%= name %>, You are not eligible to vote. You must be at least 18 years old.</h2>
+<%
+    }
+%>
+
+-----------------------------------------------------------
+2. Write a Java Program for the following: Assume database is already created.  
+Type Your DDL Query 
+Here 
+Create Table 
+Alter Table 
+Drop Table 
+
+import java.sql.*;
+import java.util.Scanner;
+
+public class slip25q2 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+    
+
+        try {
+            Class.forName("org.postgresql.Driver");
+            Connection con = DriverManager.getConnection(
+                    "jdbc:postgresql://localhost:5432/exam",
+                    "postgres",
+                    "don@rg"
+            );
+            Statement stmt = con.createStatement();
+
+            int choice = 0;
+
+            while (choice != 4) {
+                System.out.println("\n--- DDL MENU ---");
+                System.out.println("1. Create Table");
+                System.out.println("2. Alter Table (Add Column)");
+                System.out.println("3. Drop Table");
+                System.out.println("4. Exit");
+                System.out.print("Enter choice: ");
+                choice = sc.nextInt();
+                sc.nextLine(); // consume newline
+
+                switch (choice) {
+                    case 1:
+                        // CREATE TABLE
+                        System.out.print("Enter table name: ");
+                        String tname = sc.nextLine();
+
+                        String createSQL = "CREATE TABLE " + tname +
+                                " (id INT PRIMARY KEY, name VARCHAR(50))";
+
+                        stmt.executeUpdate(createSQL);
+                        System.out.println("Table created successfully!");
+                        break;
+
+                    case 2:
+                        // ALTER TABLE
+                        System.out.print("Enter table name: ");
+                        String atname = sc.nextLine();
+
+                        System.out.print("Enter new column name: ");
+                        String col = sc.nextLine();
+
+                        String alterSQL = "ALTER TABLE " + atname +
+                                " ADD COLUMN " + col + " VARCHAR(50)";
+
+                        stmt.executeUpdate(alterSQL);
+                        System.out.println("Table altered successfully!");
+                        break;
+
+                    case 3:
+                        // DROP TABLE
+                        System.out.print("Enter table name: ");
+                        String dtname = sc.nextLine();
+
+                        String dropSQL = "DROP TABLE " + dtname;
+
+                        stmt.executeUpdate(dropSQL);
+                        System.out.println("Table dropped successfully!");
+                        break;
+
+                    case 4:
+                        System.out.println("Exiting program...");
+                        break;
+
+                    default:
+                        System.out.println("Invalid choice!");
+                }
+            }
+
+            con.close();
+            sc.close();
+
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
+
+
+sql:
+
+CREATE TABLE student (
+    id INT PRIMARY KEY,
+    name VARCHAR(50)
+);
+
+ALTER TABLE student
+ADD COLUMN age VARCHAR(50);
+
+DROP TABLE student;

@@ -1,0 +1,121 @@
+1. Write a java program to accept 'N' Subject Names from a user store them into 
+LinkedList Collection and Display them by using Iterator interface. 
+
+file name:slip21q1.java 
+import java.util.LinkedList;
+import java.util.Iterator;
+import java.util.Scanner;
+
+public class slip21q1 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Create a LinkedList to store subject names
+        LinkedList<String> subjects = new LinkedList<>();
+
+        System.out.print("Enter the number of subjects: ");
+        int n = sc.nextInt();
+        sc.nextLine(); // consume newline
+
+        // Input subject names
+        for (int i = 1; i <= n; i++) {
+            System.out.print("Enter subject " + i + ": ");
+            String subject = sc.nextLine();
+            subjects.add(subject);
+        }
+
+        // Display subjects using Iterator
+        System.out.println("\nSubjects entered:");
+        Iterator<String> it = subjects.iterator();
+        while (it.hasNext()) {
+            System.out.println(it.next());
+        }
+
+        sc.close();
+    }
+}
+
+-------------------------------------------------------
+2. Write a java program using Multithreading to solve producer consumer problem in which a producer
+ produces a value and consumer consume the value before producer generate the next value. 
+ (Hint: use thread synchronization) 
+
+file name:slip22q1.java 
+class Buffer {
+    private int value;
+    private boolean available = false;
+
+    // Producer puts value into buffer
+    public synchronized void produce(int val) throws InterruptedException {
+        while (available) { // wait if previous value not consumed
+            wait();
+        }
+        value = val;
+        System.out.println("Produced: " + value);
+        available = true;
+        notify(); // notify consumer
+    }
+
+    // Consumer takes value from buffer
+    public synchronized void consume() throws InterruptedException {
+        while (!available) { // wait if value not produced
+            wait();
+        }
+        System.out.println("Consumed: " + value);
+        available = false;
+        notify(); // notify producer
+    }
+}
+
+// Producer Thread
+class Producer extends Thread {
+    private Buffer buffer;
+
+    Producer(Buffer buffer) {
+        this.buffer = buffer;
+    }
+
+    public void run() {
+        for (int i = 1; i <= 5; i++) { // produce 5 values
+            try {
+                buffer.produce(i);
+                Thread.sleep((int)(Math.random() * 1000)); // random delay
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+
+// Consumer Thread
+class Consumer extends Thread {
+    private Buffer buffer;
+
+    Consumer(Buffer buffer) {
+        this.buffer = buffer;
+    }
+
+    public void run() {
+        for (int i = 1; i <= 5; i++) { // consume 5 values
+            try {
+                buffer.consume();
+                Thread.sleep((int)(Math.random() * 1000)); // random delay
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+
+// Main Class
+public class slip21q2 {
+    public static void main(String[] args) {
+        Buffer buffer = new Buffer();
+
+        Producer producer = new Producer(buffer);
+        Consumer consumer = new Consumer(buffer);
+
+        producer.start();
+        consumer.start();
+    }
+}

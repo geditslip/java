@@ -1,0 +1,126 @@
+1. Write a Java program using Multithreading for a simple search engine. Accept a string to be 
+searched. Search the string in all text files in the current folder. Use a separate thread for each 
+file. The result should display the filename and line number where the string is found. 
+[15 M] 
+
+import java.io.*;
+import java.util.*;
+import java.util.concurrent.*;
+
+class FileSearchThread extends Thread {
+    private File file;
+    private String searchText;
+
+    FileSearchThread(File file, String searchText) {
+        this.file = file;
+        this.searchText = searchText;
+    }
+
+    public void run() {
+        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
+            String line;
+            int lineNum = 1;
+            while ((line = br.readLine()) != null) {
+                if (line.toLowerCase().contains(searchText.toLowerCase())) {
+                    System.out.println("Found in file: " + file.getName() + " at line " + lineNum);
+                }
+                lineNum++;
+            }
+        } catch (IOException e) {
+            System.out.println("Error reading file " + file.getName() + ": " + e.getMessage());
+        }
+    }
+}
+
+public class slip14q1 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter string to search: ");
+        String searchText = sc.nextLine();
+
+        File folder = new File("."); // current folder
+        File[] files = folder.listFiles((dir, name) -> name.endsWith(".txt"));
+
+        if (files == null || files.length == 0) {
+            System.out.println("No text files found in current folder.");
+            return;
+        }
+
+        List<Thread> threads = new ArrayList<>();
+
+        for (File file : files) {
+            Thread t = new FileSearchThread(file, searchText);
+            t.start();
+            threads.add(t);
+        }
+
+        // Wait for all threads to finish
+        for (Thread t : threads) {
+            try {
+                t.join();
+            } catch (InterruptedException e) {
+                System.out.println("Thread interrupted: " + e.getMessage());
+            }
+        }
+
+        System.out.println("Search completed.");
+        sc.close();
+    }
+}
+
+--------------------------------------------------------------------------
+2. Write a JSP program to calculate sum of first and last digit of a given number. Display 
+sum in Red Color with font size 18. 
+
+file name :slip14.html
+<html>
+<head>
+    <title>Sum of First and Last Digit</title>
+</head>
+<body>
+    <h2>Enter a Number</h2>
+    <form action="slip14q2.jsp" method="post">
+        Number: <input type="number" name="num" required>
+        <input type="submit" value="Calculate Sum">
+    </form>
+</body>
+</html>
+
+file name:slip14.jsp
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<html>
+<head>
+    <title>Sum Result</title>
+</head>
+<body>
+
+<%
+    String param = request.getParameter("num");
+    if(param != null && !param.isEmpty()) {
+        int num = Integer.parseInt(param);
+        int lastDigit = num % 10;
+
+        // Find first digit
+        int firstDigit = num;
+        while(firstDigit >= 10) {
+            firstDigit /= 10;
+        }
+        int sum = firstDigit + lastDigit;
+%>
+        <h2 style="color:red; font-size:18px;">
+            Sum of First and Last Digit of <%= num %> is: <%= sum %>
+        </h2>
+<%
+    } else {
+%>
+        <h2 style="color:red; font-size:18px;">
+            Please enter a valid number!
+        </h2>
+<%
+    }
+%>
+
+<a href="sumDigitsInput.jsp">Try Another Number</a>
+
+</body>
+</html>

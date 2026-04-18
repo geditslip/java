@@ -1,0 +1,142 @@
+1. Write a java program using Multithreading to display all the vowels from a given 
+String. Each vowel should be displayed after every 3 seconds. 
+
+file name :slip18q1.java
+
+public class slip18q1 implements Runnable {
+
+    private String inputString;
+
+    // Constructor to initialize the input string
+    public slip18q1(String inputString) {
+        this.inputString = inputString;
+    }
+
+    @Override
+    public void run() {
+        // Convert the string to lower case to handle both upper and lower case vowels
+        String vowels = "aeiouAEIOU"; // String containing all vowels
+        for (int i = 0; i < inputString.length(); i++) {
+            char currentChar = inputString.charAt(i);
+            // Check if the current character is a vowel
+            if (vowels.indexOf(currentChar) != -1) {
+                try {
+                    // Print the vowel
+                    System.out.println(currentChar);
+                    // Sleep for 3 seconds before printing the next vowel
+                    Thread.sleep(3000);
+                } catch (InterruptedException e) {
+                    System.out.println("Thread interrupted: " + e.getMessage());
+                }
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        // Example string to search for vowels
+        String inputString = "This is an example string with vowels.";
+        
+        // Create the Runnable object
+        Runnable vowelPrinter = new slip18q1(inputString);
+        
+        // Create a new thread to run the Runnable
+        Thread thread = new Thread(vowelPrinter);
+        
+        // Start the thread
+        thread.start();
+    }
+}
+
+------------------------------------------------------------
+2. Write a SERVLET program in java to accept details of student (SeatNo, 
+Class, Total_Marks). Calculate percentage and grade obtained and Stud_Name, display details on 
+page. 
+
+filename: slip18q2.java
+
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class slip18q2 extends HttpServlet {
+
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        response.setContentType("text/html");
+        PrintWriter out = response.getWriter();
+
+        try {
+            // Get parameters from form
+            String seatNo = request.getParameter("seatNo");
+            String className = request.getParameter("className");
+            double totalMarks = Double.parseDouble(request.getParameter("totalMarks"));
+            double maxMarks = Double.parseDouble(request.getParameter("maxMarks"));
+
+            // Calculate percentage
+            double percentage = (totalMarks / maxMarks) * 100;
+
+            // Determine grade
+            String grade;
+            if (percentage >= 90)
+                grade = "A+";
+            else if (percentage >= 80)
+                grade = "A";
+            else if (percentage >= 70)
+                grade = "B";
+            else if (percentage >= 60)
+                grade = "C";
+            else if (percentage >= 50)
+                grade = "D";
+            else
+                grade = "F";
+
+            // Display result
+            out.println("<html><body>");
+            out.println("<h2>Student Details</h2>");
+            out.println("Seat No: " + seatNo + "<br>");
+            out.println("Class: " + className + "<br>");
+            out.println("Total Marks: " + totalMarks + "<br>");
+            out.println("Maximum Marks: " + maxMarks + "<br>");
+            out.println(String.format("Percentage: %.2f%%<br>", percentage));
+            out.println("Grade: " + grade + "<br>");
+            out.println("</body></html>");
+
+        } catch (Exception e) {
+            out.println("<h2 style='color:red'>Error: " + e.getMessage() + "</h2>");
+        }
+    }
+}
+
+
+file name:slip18q2.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Details</title>
+</head>
+<body>
+    <h2>Enter Student Details</h2>
+    <form action="slip18q2" method="post">
+        Seat Number: <input type="text" name="seatNo" required><br><br>
+        Class: <input type="text" name="className" required><br><br>
+        Total Marks: <input type="number" name="totalMarks" required><br><br>
+        Maximum Marks: <input type="number" name="maxMarks" required><br><br>
+        <input type="submit" value="Calculate">
+    </form>
+</body>
+</html>
+
+web xml:
+
+<web-app>
+<servlet>
+        <servlet-name>slip18q2</servlet-name>
+        <servlet-class>slip18q2</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>slip18q2 </servlet-name>
+        <url-pattern>/slip18q2</url-pattern>
+    </servlet-mapping>
+</web-app>

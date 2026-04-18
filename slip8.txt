@@ -1,0 +1,54 @@
+1. Write a Java program using Spring to display the Current Date. 
+[15 M] 
+
+
+import java.util.Date;
+
+public class CurrentDateDemo {
+    public static void main(String[] args) {
+        Date d = new Date();
+        System.out.println("Current Date: " + d);
+    }
+}
+
+
+
+
+------------------------------------------------------------
+2. Write a JSP program to check whether a given number is prime or not. Display the result 
+in red color. 
+
+file name: slip8q2.jsp
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<html>
+<head>
+    <title>Even or Odd Check</title>
+</head>
+<body>
+    <h2>Check Even or Odd</h2>
+
+    <form action="slip8q2.jsp" method="post">
+        Enter Number: 
+        <input type="number" name="number" required>
+        <input type="submit" value="Check">
+    </form>
+
+<%
+String result = "";
+String param = request.getParameter("number");
+if(param != null && !param.isEmpty()) {
+    int num = Integer.parseInt(param);
+    if(num % 2 == 0) {
+        result = num + " is Even";
+    } else {
+        result = num + " is Odd";
+    }
+}
+%>
+
+<% if(!result.isEmpty()) { %>
+    <h1 style="color:red;"><%= result %></h1>
+<% } %>
+
+</body>
+</html>

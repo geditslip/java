@@ -1,0 +1,132 @@
+1. Write a Java program to delete the details of given employee (ENO EName Salary). 
+Accept employee ID through command line. (Use PreparedStatement Interface) 
+
+
+file name :slip26q1.java
+
+import java.sql.*;
+import java.util.Scanner;
+
+public class slip26q1 {
+    public static void main(String[] args) {
+        // Check if employee ID is provided via command line arguments
+        if (args.length == 0) {
+            System.out.println("Please provide the employee ID as a command line argument.");
+            return;
+        }
+
+        // Convert the first command line argument to integer (Employee ID)
+        int empID = Integer.parseInt(args[0]);
+
+        // Database connection details
+        String url = "jdbc:postgresql://localhost:5432/exam";  // Update with your database details
+        String user = "postgres";  // Database username
+        String password = "don@rg";  // Database password
+
+        // SQL query to delete an employee
+        String deleteSQL = "DELETE FROM Employee WHERE ENO = ?";
+
+        // Connection and statement initialization
+        Connection con = null;
+        PreparedStatement pstmt = null;
+
+        try {
+            // Load PostgreSQL driver
+            Class.forName("org.postgresql.Driver");
+
+            // Establish connection to the database
+            con = DriverManager.getConnection(url, user, password);
+
+            // Prepare the SQL delete statement
+            pstmt = con.prepareStatement(deleteSQL);
+            pstmt.setInt(1, empID);  // Set the employee ID in the query
+
+            // Execute the update (delete query)
+            int rowsAffected = pstmt.executeUpdate();
+
+            // Check if any rows were affected (i.e., employee with given ID exists)
+            if (rowsAffected > 0) {
+                System.out.println("Employee with ID " + empID + " was successfully deleted.");
+            } else {
+                System.out.println("No employee found with ID " + empID);
+            }
+
+        } catch (SQLException | ClassNotFoundException e) {
+            // Handle exceptions
+            System.out.println("Error: " + e.getMessage());
+            e.printStackTrace();
+        } finally {
+            // Close resources in finally block
+            try {
+                if (pstmt != null) {
+                    pstmt.close();
+                }
+                if (con != null) {
+                    con.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e.getMessage());
+            }
+        }
+    }
+}
+
+sql:
+CREATE TABLE Employee (
+    ENO INT PRIMARY KEY,
+    EName VARCHAR(50),
+    Salary DOUBLE PRECISION
+);
+
+INSERT INTO Employee (ENO, EName, Salary) VALUES
+(1, 'Rahul', 30000),
+(2, 'Priya', 35000),
+(3, 'Amit', 28000),
+(4, 'Sneha', 40000);
+---------------------------------------------
+2. Write a JSP program to calculate sum of first and last digit of a given number. Display 
+sum in Red Color with font size 18. 
+
+
+file name :slip26q2.jsp
+
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<html>
+<head>
+    <title>Sum of First and Last Digit</title>
+</head>
+<body>
+    <h2>Enter a Number to Calculate the Sum of First and Last Digits:</h2>
+    <form action="slip26q2.jsp" method="post">
+        Number: <input type="text" name="number" required><br><br>
+        <input type="submit" value="Calculate">
+    </form>
+    
+    <% 
+        // Check if the number parameter is provided
+        String number = request.getParameter("number");
+        if (number != null && !number.isEmpty()) {
+            try {
+                int num = Integer.parseInt(number);
+                
+                // Get the last digit
+                int lastDigit = num % 10;
+                
+                // Get the first digit (handle negative numbers as well)
+                int firstDigit = Math.abs(num);
+                while (firstDigit >= 10) {
+                    firstDigit /= 10;
+                }
+
+                // Calculate the sum of the first and last digits
+                int sum = firstDigit + lastDigit;
+
+                // Display the sum in red color with font size 18
+                out.println("<h3 style='color:red; font-size:18px;'>Sum of First and Last Digits: " + sum + "</h3>");
+            } catch (NumberFormatException e) {
+                out.println("<h3 style='color:red;'>Invalid input! Please enter a valid number.</h3>");
+            }
+        }
+    %>
+</body>
+</html>

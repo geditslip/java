@@ -1,0 +1,73 @@
+1. Write a JSP script to accept a String from a user and display it in reverse order. 
+file name :slip28q1.jsp
+
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reverse String using For Loop</title>
+</head>
+<body>
+    <h2>Reverse a String Using For Loop</h2>
+
+    <!-- Form to accept input -->
+    <form method="post" action="slip28q1.jsp">
+        Enter String: <input type="text" name="userString" required>
+        <input type="submit" value="Reverse">
+    </form>
+
+    <hr>
+
+    <%
+        // Get input from user
+        String input = request.getParameter("userString");
+        if (input != null && !input.trim().isEmpty()) {
+            String reversed = "";
+            // Loop from end to start to reverse the string
+            for (int i = input.length() - 1; i >= 0; i--) {
+                reversed += input.charAt(i);
+            }
+    %>
+            <h3>Original String: <%= input %></h3>
+            <h3>Reversed String: <%= reversed %></h3>
+    <%
+        }
+    %>
+</body>
+</html>
+
+---------------------------------------------------------------------
+2. Write a java program to display name of currently executing Thread in multithreading. 
+
+file name :slip28q2.java
+
+
+class MyThread extends Thread {
+    @Override
+    public void run() {
+        try {
+            // Simulate some work in the thread
+        // Display the name of the currently executing thread
+        System.out.println("Currently Executing Thread: " + Thread.currentThread().getName());
+        Thread.sleep(1000); // Sleep for 1 second to simulate some work
+    }catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+public class slip28q2 {
+    public static void main(String[] args) {
+        // Create a thread object
+        MyThread t1 = new MyThread();
+        MyThread t2 = new MyThread();
+        MyThread t3 = new MyThread();
+
+        // Start the thread
+        t1.start();
+        t2.start();
+        t3.start();
+
+        
+    }
+}

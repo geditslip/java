@@ -1,0 +1,76 @@
+Q1)
+file name : slip6q1.java
+
+
+import java.util.*;
+public class slip6q1 {
+    public static void main(String[] args) {
+        Scanner sc =new Scanner(System.in);
+        System.out.println("Enter the number of elements:");
+        int n = sc.nextInt();
+        TreeSet<Integer> set = new TreeSet<>();
+        System.out.println("Enter the elements:");
+        for(int i=0;i<n;i++){
+            set.add(sc.nextInt());  
+        }
+        System.out.println("Sorted Set: ");
+        for(int num : set){
+            System.out.println(num+" ");
+
+        }
+        System.out.println("Enter the number to search:");
+        int s = sc.nextInt();
+        if(set.contains(s)){
+            System.out.println("Element found in the set.");
+        }else{
+            System.out.println("Element not found in the set.");
+        }
+    
+    }
+}
+
+
+---------------------------------------------------------------------------------------------------
+Q2)
+
+
+class slip6q2 extends Thread{
+    String col;
+    int time;
+    
+    slip6q2(String col,int time){
+        this.col=col;
+        this.time=time;
+    }
+    public void run(){
+        
+        try{
+            System.out.println(col+"Single");
+            System.out.println(time+"Time");
+            Thread.sleep(time*1000);
+            System.out.println(col+"Off");
+        } catch(InterruptedException e){
+            System.out.println(e);
+        }
+    }
+
+    public static void main(String[] args){
+        while(true){
+            try{
+            slip6q2 t1=new slip6q2("Red",5);
+            slip6q2 t2=new slip6q2("Yellow",5);
+            slip6q2 t3=new slip6q2("Green",5);
+            t1.start();
+            t1.join();
+            t2.start();
+            t2.join();
+            t3.start(); 
+            t3.join();
+        }catch(InterruptedException e){
+            System.out.println(e);
+           
+        }
+    }
+}
+}
+                     

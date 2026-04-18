@@ -1,0 +1,93 @@
+Q1) display  A to Z using rtye multethreading 
+
+filename:slip1q1.java
+class slip1q1 extends Thread{
+    public void run(){
+ 
+        for(char i='A';i<='Z';i++){
+            System.out.println(i);
+            try{
+                Thread.sleep(1000);
+            }
+            catch(Exception e){
+                System.out.println(e);
+            }
+
+        }
+    }
+    public static void main(String args[]){
+        slip1q1 t1=new slip1q1();
+        t1.start();
+    }
+}
+-------------------------------------------------------------------------------------------------
+Q2 )Accept the emp daitals and save it in the database 
+
+sql:
+CREATE DATABASE exam;
+\c exam;
+CREATE TABLE emp (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    dept VARCHAR(50),
+    salary INT
+);
+INSERT INTO emp (id, name, dept, salary)
+VALUES (1, 'John', 'HR', 30000);
+-------------------------------------------------
+file name:slip1q2.java
+import java.sql.*;
+import java.util.*;
+
+public class slip1q2 {
+
+    public static void main(String args[]) {
+
+        try {
+            Class.forName("org.postgresql.Driver");
+
+            Connection con = DriverManager.getConnection(
+                "jdbc:postgresql://localhost:5432/exam",
+                "postgres",
+                "don@rg"
+            );
+
+            Scanner sc = new Scanner(System.in);
+
+            System.out.println("Enter the employee id:");
+            int id = sc.nextInt();
+            sc.nextLine();
+
+            System.out.println("Enter the name of the employee:");
+            String name = sc.nextLine();
+
+            System.out.println("Enter the department of the employee:");
+            String dept = sc.nextLine();
+
+            System.out.println("Enter the salary of the employee:");
+            int salary = sc.nextInt();
+
+            // Specify column order (BEST PRACTICE)
+            PreparedStatement p1 = con.prepareStatement(
+                "INSERT INTO emp (id, name, dept, salary) VALUES (?, ?, ?, ?)"
+            );
+
+            p1.setInt(1, id);
+            p1.setString(2, name);
+            p1.setString(3, dept);
+            p1.setInt(4, salary);
+
+            p1.executeUpdate();
+
+            System.out.println("Data inserted successfully");
+
+            // Close resources
+            p1.close();
+            con.close();
+            sc.close();
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+}

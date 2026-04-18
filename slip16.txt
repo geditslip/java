@@ -1,0 +1,125 @@
+1. Write a java program to create a TreeSet, add some colors (String) and print out the 
+content of TreeSet in ascending order. 
+[15 M] 
+
+
+file name :slip16q1.java
+
+import java.util.TreeSet;
+
+public class slip16q1 {
+    public static void main(String[] args) {
+        // Create a TreeSet to store colors
+        TreeSet<String> colors = new TreeSet<>();
+
+        // Add some colors
+        colors.add("Red");
+        colors.add("Blue");
+        colors.add("Green");
+        colors.add("Yellow");
+        colors.add("Orange");
+        colors.add("Purple");
+
+        // TreeSet automatically stores elements in ascending order
+        System.out.println("Colors in ascending order:");
+        for (String color : colors) {
+            System.out.println(color);
+        }
+    }
+}
+
+--------------------------------------------------------------------
+2. Write a Java program to accept the details of Teacher (TNo, TName, Subject). Insert at least 
+'5 Records into Teacher Table and display the details of Teacher who is teaching "JAVA" Subject.
+ (Use PreparedStatement Interface) 
+
+filename:slip16q2.java
+import java.sql.*;
+import java.util.Scanner;
+
+public class slip16q2 {
+    public static void main(String[] args) {
+        // JDBC variables
+        Connection con = null;
+        PreparedStatement psInsert = null, psSelect = null;
+
+        try {
+            // Step 1: Register the JDBC driver
+            Class.forName("org.postgresql.Driver");
+
+            // Step 2: Open a connection
+            con = DriverManager.getConnection(
+                    "jdbc:postgresql://localhost:5432/exam", 
+                    "postgres", 
+                    "don@rg");
+
+            if (con != null) {
+                System.out.println("Connected to the database");
+            }
+
+            // Step 3: Insert records into Teacher table
+            String insertSQL = "INSERT INTO Teacher (TNo, TName, Subject) VALUES (?, ?, ?)";
+            psInsert = con.prepareStatement(insertSQL);
+
+            // Insert 5 teacher records
+            psInsert.setInt(1, 1);
+            psInsert.setString(2, "John Doe");
+            psInsert.setString(3, "JAVA");
+            psInsert.executeUpdate();
+
+            psInsert.setInt(1, 2);
+            psInsert.setString(2, "Jane Smith");
+            psInsert.setString(3, "C++");
+            psInsert.executeUpdate();
+
+            psInsert.setInt(1, 3);
+            psInsert.setString(2, "Sam Brown");
+            psInsert.setString(3, "JAVA");
+            psInsert.executeUpdate();
+
+            psInsert.setInt(1, 4);
+            psInsert.setString(2, "Lucy Green");
+            psInsert.setString(3, "Python");
+            psInsert.executeUpdate();
+
+            psInsert.setInt(1, 5);
+            psInsert.setString(2, "Mike Black");
+            psInsert.setString(3, "JAVA");
+            psInsert.executeUpdate();
+
+            System.out.println("Teacher records inserted successfully!");
+
+            // Step 4: Select and display teachers who teach JAVA subject
+            String selectSQL = "SELECT * FROM Teacher WHERE Subject = ?";
+            psSelect = con.prepareStatement(selectSQL);
+            psSelect.setString(1, "JAVA");
+
+            ResultSet rs = psSelect.executeQuery();
+
+            System.out.println("Teachers teaching JAVA:");
+            while (rs.next()) {
+                System.out.println("TNo: " + rs.getInt("TNo") +
+                        ", TName: " + rs.getString("TName") +
+                        ", Subject: " + rs.getString("Subject"));
+            }
+        } catch (SQLException | ClassNotFoundException e) {
+            e.printStackTrace();
+        } finally {
+            // Step 5: Clean-up environment
+            try {
+                if (psInsert != null) psInsert.close();
+                if (psSelect != null) psSelect.close();
+                if (con != null) con.close();
+            } catch (SQLException se) {
+                se.printStackTrace();
+            }
+        }
+    }
+}
+
+sql:
+CREATE TABLE Teacher (
+    TNo INT PRIMARY KEY,
+    TName VARCHAR(50),
+    Subject VARCHAR(30)
+);

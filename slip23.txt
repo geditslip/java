@@ -1,0 +1,96 @@
+1. Write a java program using Multithreading to accept a String from a user and display 
+each vowel from a String after every 3 seconds. 
+
+
+file name: slip23q1.java
+
+import java.util.Scanner;
+
+class VowelThread extends Thread {
+    private String input;
+
+    // Constructor to accept the string
+    public VowelThread(String input) {
+        this.input = input;
+    }
+
+    @Override
+    public void run() {
+        try {
+            for (int i = 0; i < input.length(); i++) {
+                char ch = Character.toLowerCase(input.charAt(i));
+                if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {
+                    System.out.println("Vowel: " + input.charAt(i));
+                    Thread.sleep(3000); // Sleep for 3 seconds
+                }
+            }
+            System.out.println("All vowels printed.");
+        } catch (InterruptedException e) {
+            System.out.println("Thread interrupted.");
+        }
+    }
+}
+
+public class slip23q1 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a string: ");
+        String userInput = sc.nextLine();
+
+        // Create thread by extending Thread class
+        VowelThread vt = new VowelThread(userInput);
+        vt.start();
+
+        sc.close();
+    }
+}
+
+--------------------------------------------
+
+2. Write a java program to accept 'N' student names through command line, store them into the 
+appropriate Collection and display them by using Iterator and ListIterator interface. 
+
+file name :slip23q2.java
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.ListIterator;
+
+public class slip23q2 {
+    public static void main(String[] args) {
+
+        // Check if arguments are passed
+        if (args.length == 0) {
+            System.out.println("Please provide student names as command line arguments.");
+            return;
+        }
+
+        // Store names in ArrayList
+        ArrayList<String> students = new ArrayList<>();
+
+        for (String name : args) {
+            students.add(name);
+        }
+
+        // Display using Iterator
+        System.out.println("Using Iterator:");
+        Iterator<String> it = students.iterator();
+        while (it.hasNext()) {
+            System.out.println(it.next());
+        }
+
+        // Display using ListIterator (forward)
+        System.out.println("\nUsing ListIterator (Forward):");
+        ListIterator<String> lit = students.listIterator();
+        while (lit.hasNext()) {
+            System.out.println(lit.next());
+        }
+
+        // Display using ListIterator (backward)
+        System.out.println("\nUsing ListIterator (Backward):");
+        while (lit.hasPrevious()) {
+            System.out.println(lit.previous());
+        }
+    }
+}

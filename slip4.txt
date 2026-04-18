@@ -1,0 +1,43 @@
+Q1) Use the runnable interface to blink the test :
+
+filename:slip4q1.java
+
+----------------------------------------------------------------------------
+Q2)store the city name and std code in the collecction
+
+filename:slip4q2.java
+
+import java.util.*;
+public class slip4q2 {
+    public static void main(String[] args) {
+        HashMap<String,Integer> map=new HashMap<>();
+        map.put("Pune", 1);
+        map.put("Mumbai", 2);
+        map.put("Nagar", 3);
+        System.out.println("City name and code :\n"+map);
+
+        Scanner sc=new Scanner(System.in);
+        System.out.println("Enter the city name :");
+        String city=sc.nextLine();
+        System.out.println("Enter the city code :");
+        int code=sc.nextInt();
+        map.put(city, code);
+        System.out.println("City name and code after adding :");
+        System.out.println(map);
+        System.out.println("Enter the city name to remove :");
+        map.remove("Pune");
+        System.out.println("City name and code after removing :"+map);
+
+        System.out.println("Enter the city name to search :");
+        String City=sc.next();
+        if(map.containsKey(City)){
+            System.out.println("City: "+City+"\n code :"+map.get(City));
+        }else{
+            System.out.println("City not found.");
+        }
+
+
+        
+    
+    }
+}

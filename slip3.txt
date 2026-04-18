@@ -1,0 +1,82 @@
+Q1)Print the details of patient in tabelular format
+
+filename:slip3q1.jsp
+
+<%@ page language="java" import="java.sql.*" %>
+
+<html>
+<body>
+<h2>Patient Details</h2>
+<table border="1">
+    <tr>
+        <th>PNo</th>
+        <th>PName</th>
+        <th>Address</th>
+        <th>Age</th>
+    </tr>
+<%
+    try {
+        Class.forName("org.postgresql.Driver");
+        Connection con = DriverManager.getConnection("jdbc:postgresql://localhost:5432/exam","postgres", "don@rg");
+        Statement st = con.createStatement();
+        ResultSet rs = st.executeQuery("SELECT * FROM patient");
+        while (rs.next()) {
+%>
+    <tr>
+        <td><%= rs.getInt("pno") %></td>
+        <td><%= rs.getString("pname") %></td>
+        <td><%= rs.getString("address") %></td>
+        <td><%= rs.getInt("age") %></td>
+    </tr>
+<%
+        }
+
+        rs.close();
+        st.close();
+        con.close();
+
+    } catch (Exception e) {
+%>
+    
+     Error: <%= e.getMessage() %>
+    
+<%
+    }
+%>
+
+</table>
+
+</body>
+</html>
+-----------------------------------------
+Q2)linkedlist 
+
+filename:slip3q2.java
+
+import java.util.*;
+
+class slip3q2{
+    public static void main(String args[]){
+        LinkedList<String> l=new LinkedList<>();
+        l.add("t1");
+        l.add("t2");
+        l.add("t3");
+        l.add("t4");
+        System.out.println("The elements in the linked list are:");
+        System.out.println(l);
+        System.out.println("Enter the name to add at last");
+        Scanner sc=new Scanner(System.in);
+        String text=sc.next();
+        l.addLast(text);
+        System.out.println("After adding \n"+l);
+        System.out.println("Delete the first element");
+        l.removeFirst();
+        System.out.println("After deleting \n"+l);
+        System.out.println("List in reverse order");
+        Iterator<String> it=l.descendingIterator();
+        while(it.hasNext()){
+            System.out.println(it.next());      
+
+        }
+    }
+}

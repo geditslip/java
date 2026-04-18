@@ -1,0 +1,111 @@
+Q1)1. Write a java program that implements a multi-thread application that has three threads. First thread generates random integer number 
+after every one second, if the number is even; second thread computes the square of that number and prints it.
+ If the number is odd, the third thread computes the cube of that number and prints it. 
+
+import java.util.Random;
+
+class NumberGenerator extends Thread {
+    int num;
+
+    public void run() {
+        try {
+            Random r = new Random();
+
+            while (true) {
+                num = r.nextInt(100); // generate random number (0-99)
+                System.out.println("\nGenerated Number: " + num);
+
+                if (num % 2 == 0) {
+                    SquareThread t1 = new SquareThread(num);
+                    t1.start();
+                } else {
+                    CubeThread t2 = new CubeThread(num);
+                    t2.start();
+                }
+
+                Thread.sleep(1000); // wait for 1 second
+            }
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+}
+
+// Thread for square
+class SquareThread extends Thread {
+    int num;
+
+    SquareThread(int num) {
+        this.num = num;
+    }
+
+    public void run() {
+        System.out.println("Square of " + num + " is: " + (num * num));
+    }
+}
+
+// Thread for cube
+class CubeThread extends Thread {
+    int num;
+
+    CubeThread(int num) {
+        this.num = num;
+    }
+
+    public void run() {
+        System.out.println("Cube of " + num + " is: " + (num * num * num));
+    }
+}
+
+// Main class
+public class slip7q1 {
+    public static void main(String args[]) {
+        NumberGenerator t = new NumberGenerator();
+        t.start();
+    }
+}
+
+-----------------------------------------------------------------------
+Q2)2. Write a java program for the following: 
+i. To create a Product (Pid, Pname, Price) table. 
+ii. Insert at least five records into the Product table. 
+iii. Display all the records from a Product table. Assume Database is already created. 
+
+
+import  java.sql.*;
+
+public class slip7q2
+{
+    public static void main(String[] args) throws Exception
+    {   
+        try{
+        Class.forName("org.postgresql.Driver");
+        Connection con=DriverManager.getConnection("jdbc:postgresql://localhost:5432/exam","postgres","don@rg");
+        if(con!=null){
+            System.out.println("Connected to database");
+            Statement stmt=con.createStatement();
+            ResultSet rs=stmt.executeQuery("select * from product");
+            while(rs.next()){
+                System.out.println(rs.getInt(1)+"\t "+rs.getString(2)+"\t "+rs.getInt(3));
+            }
+        }
+        }catch(Exception e){
+            System.out.println(e);
+        }
+    }
+
+}
+
+
+sql :
+CREATE TABLE product (
+    pid INT PRIMARY KEY,
+    pname VARCHAR(50),
+    price INT
+);
+INSERT INTO product (pid, pname, price) VALUES
+(1, 'Laptop', 50000),
+(2, 'Mobile', 20000),
+(3, 'Keyboard', 1000),
+(4, 'Mouse', 500),
+(5, 'Monitor', 8000);

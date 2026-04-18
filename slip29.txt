@@ -1,0 +1,107 @@
+1. Write a Java program to display information about all columns in the DONAR table 
+using ResultSetMetaData. 
+
+file nane:slip2q1.java
+
+import java.sql.*;
+
+public class slip29q1 {
+    public static void main(String[] args) {
+        try {
+            // Load PostgreSQL Driver
+            Class.forName("org.postgresql.Driver");
+
+            // Connect to database
+            Connection con = DriverManager.getConnection(
+                "jdbc:postgresql://localhost:5432/exam",
+                "postgres",
+                "don@rg"
+            );
+
+            // Create statement
+            Statement stmt = con.createStatement();
+
+            // Execute query
+            ResultSet rs = stmt.executeQuery("SELECT * FROM DONAR");
+
+            // Get metadata
+            ResultSetMetaData rsmd = rs.getMetaData();
+
+            int columnCount = rsmd.getColumnCount();
+
+            System.out.println("Column Information of DONAR Table:");
+            System.out.println("-----------------------------------");
+
+            for (int i = 1; i <= columnCount; i++) {
+                System.out.println("Column Number: " + i);
+                System.out.println("Column Name: " + rsmd.getColumnName(i));
+                System.out.println("Data Type: " + rsmd.getColumnTypeName(i));
+                System.out.println("Column Size: " + rsmd.getColumnDisplaySize(i));
+                System.out.println("-----------------------------");
+            }
+
+            // Close resources
+            rs.close();
+            stmt.close();
+            con.close();
+
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
+
+sql:
+CREATE TABLE DONAR (
+    DNo INT PRIMARY KEY,
+    DName VARCHAR(50),
+    BloodGroup VARCHAR(5),
+    City VARCHAR(50),
+    Contact VARCHAR(15)
+);
+
+INSERT INTO DONAR (DNo, DName, BloodGroup, City, Contact) VALUES
+(1, 'Rahul', 'A+', 'Pune', '9876543210'),
+(2, 'Priya', 'B+', 'Mumbai', '9123456780'),
+(3, 'Amit', 'O+', 'Nashik', '9988776655'),
+(4, 'Sneha', 'AB+', 'Nagpur', '9090909090'),
+(5, 'Karan', 'A-', 'Kolhapur', '8888888888');
+
+
+--------------------------------------------------------
+2. Write a Java program to create LinkedList of integer objects and perform the following: 
+i. Add element at first position 
+ii. Delete last element 
+iii. Display the size of link list 
+
+
+
+import java.util.LinkedList;
+
+file name:slip29q2.java
+
+public class slip29q2 {
+    public static void main(String[] args) {
+
+        // Create LinkedList of Integer
+        LinkedList<Integer> list = new LinkedList<>();
+
+        // Add elements
+        list.add(10);
+        list.add(20);
+        list.add(30);
+
+        System.out.println("Original LinkedList: " + list);
+
+        // i. Add element at first position
+        list.addFirst(5);
+        System.out.println("After adding element at first position: " + list);
+
+        // ii. Delete last element
+        list.removeLast();
+        System.out.println("After deleting last element: " + list);
+
+        // iii. Display size of LinkedList
+        System.out.println("Size of LinkedList: " + list.size());
+    }
+}

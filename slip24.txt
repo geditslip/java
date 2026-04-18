@@ -1,0 +1,36 @@
+2. Write a JSP script to accept username and password from user, if they are same then display
+ "Login Successfully" message in Login.html file, otherwise display "Login Failed" Message in Error.
+ html file. 
+
+
+file name:slip24q2.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+</head>
+<body>
+    <h2>Login Form</h2>
+    <form action="slip24q2.jsp" method="post">
+        Username: <input type="text" name="uname" required><br><br>
+        Password: <input type="password" name="pass" required><br><br>
+        <input type="submit" value="Login">
+    </form>
+</body>
+</html>
+
+
+file name: slip24q2.jsp
+
+<%@ page language="java" contentType="text/html; charset=UTF-8"%>
+
+<%
+    String uname = request.getParameter("uname");
+    String pass = request.getParameter("pass");
+
+    if(uname != null && pass != null && uname.equals(pass)) {
+        response.sendRedirect("success.html");
+    } else {
+        response.sendRedirect("error.html");
+    }
+%>

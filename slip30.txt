@@ -1,0 +1,84 @@
+2. Write a Java Program for the implementation of scrollable ResultSet. Assume Teacher 
+table with attributes (TID, TName, Salary) is already created. 
+
+file name :slip30q12.java
+
+import java.sql.*;
+
+public class ScrollableResultSetDemo {
+    public static void main(String[] args) {
+
+        try {
+            // Load PostgreSQL Driver
+            Class.forName("org.postgresql.Driver");
+
+            // Create connection
+            Connection con = DriverManager.getConnection(
+                "jdbc:postgresql://localhost:5432/exam",
+                "postgres",
+                "don@rg"
+            );
+
+            // Create scrollable statement
+            Statement stmt = con.createStatement(
+                ResultSet.TYPE_SCROLL_INSENSITIVE,
+                ResultSet.CONCUR_READ_ONLY
+            );
+
+            // Execute query
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Teacher");
+
+            System.out.println("Forward Traversal:");
+            while (rs.next()) {
+                System.out.println(rs.getInt("TID") + " " +
+                                   rs.getString("TName") + " " +
+                                   rs.getDouble("Salary"));
+            }
+
+            // Move cursor backwards
+            System.out.println("\nBackward Traversal:");
+            rs.afterLast();
+
+            while (rs.previous()) {
+                System.out.println(rs.getInt("TID") + " " +
+                                   rs.getString("TName") + " " +
+                                   rs.getDouble("Salary"));
+            }
+
+            // Move to first record
+            rs.first();
+            System.out.println("\nFirst Record:");
+            System.out.println(rs.getInt("TID") + " " +
+                               rs.getString("TName") + " " +
+                               rs.getDouble("Salary"));
+
+            // Move to last record
+            rs.last();
+            System.out.println("\nLast Record:");
+            System.out.println(rs.getInt("TID") + " " +
+                               rs.getString("TName") + " " +
+                               rs.getDouble("Salary"));
+
+            // Close resources
+            rs.close();
+            stmt.close();
+            con.close();
+
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
+
+sql:
+CREATE TABLE Teacher (
+    TID INT PRIMARY KEY,
+    TName VARCHAR(50),
+    Salary DOUBLE PRECISION
+);
+INSERT INTO Teacher (TID, TName, Salary) VALUES
+(1, 'Amit', 50000),
+(2, 'Rahul', 45000),
+(3, 'Sneha', 55000),
+(4, 'Priya', 60000),
+(5, 'Karan', 48000);
